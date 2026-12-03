@@ -11,7 +11,7 @@ Entrega individual baseada na API REST de personagens da apresentação anterior
 - `db/03_indices.sql`: dois índices explícitos e `EXPLAIN` antes/depois. A constraint UNIQUE(nome) também gera índice.
 - `db/04_permissoes.sql`: papéis `lotr_admin`, `lotr_analista` e `lotr_app`; teste de DELETE negado ao analista.
 - `db/05_transacoes.sql`: baixa confirmada por `COMMIT` e simulação de falha por saldo insuficiente revertida por `ROLLBACK`.
-- `db/README.md`: explicações e pré-requisitos dos scripts; `API.md`: contrato HTTP; `docs/modelo-e-apresentacao.md`: DER, decisões e roteiro individual; `docs/relatorio-projeto-banco-de-dados.docx`: relatório no formato do modelo recebido.
+- `db/README.md`: explicações e pré-requisitos dos scripts; `API.md`: contrato HTTP; `docs/modelo-e-apresentacao.md`: DER, decisões e roteiro individual; `docs/relatorio-projeto-banco-de-dados.docx.pdf`: PDF editado do relatório no formato do modelo recebido.
 
 `personagem (id PK, nome UNIQUE NOT NULL, idade, vivo NOT NULL, melhor_feito, foto_url)` possui vários itens de `inventario (id_item PK, id_personagem FK NOT NULL, nome_item NOT NULL, quantidade NOT NULL)`. O par `(id_personagem, nome_item)` é único. Idade desconhecida, foto e melhor feito podem ser nulos; idade e quantidade não podem ser negativas. A FK usa `ON DELETE RESTRICT`, então um personagem com item não pode ser excluído sem tratar antes seus itens. Esse comportamento não foi mascarado no CRUD original.
 
